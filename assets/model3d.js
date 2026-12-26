@@ -500,6 +500,7 @@
     motor: function () { var m = motor(); m.position.set(0, -1.02, 0); return [grup(m), 0.9, -0.62, 0.14]; },
     kurir: function () { var m = motor({ boks: true }); m.position.set(0.05, -1.02, 0); return [grup(m), 0.88, -0.62, 0.14]; },
     helm: function () { var h = helm(WARNA.kuning, WARNA.tealTua, true); h.position.y = -0.1; return [grup(h), 0.95, -0.75, 0.12]; },
+    makanoranye: function () { var o = tudung(), t = new T.Color(WARNA.teal).getHex(); o.traverse(function (x) { if (x.isMesh && x.material.color.getHex() === t) { x.material = x.material.clone(); x.material.color.set(0xf0762b); } }); return [grup(o), 1.02, 0.2, 0.26]; },
     kardus: function () { return [kardus(1.5, 1.2, 1.3), 0.82, -0.6, 0.42]; },
     tudung: function () { return [tudung(), 0.88, 0.2, 0.26]; },
     pin: function () { return [pin(WARNA.teal), 0.95, -0.16, 0.02]; },

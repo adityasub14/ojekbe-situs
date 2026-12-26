@@ -93,7 +93,7 @@
   // logo Ojekbe di sisi boks dan tas
   var gl = new Image(); gl.onload = function () {
     var c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 512; c.height = 256; x.fillStyle = '#f4f6f6'; x.fillRect(0, 0, 512, 256); var k = Math.min(420 / gl.width, 190 / gl.height); x.drawImage(gl, (512 - gl.width * k) / 2, (256 - gl.height * k) / 2, gl.width * k, gl.height * k);
-    var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; M.M.merek.map = t; M.M.merek.needsUpdate = true; mini(); kotor = 3;
+    var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; M.M.merek.map = t; M.M.merek.needsUpdate = true; kotor = 3;
   }; gl.src = window.LAYAR_OJEKBE.logo;
 
   // bayangan di lantai
@@ -191,14 +191,6 @@
     o.muatan = (t < 0.5 ? a : b).muatan; return o;
   }
 
-  /* ================= gambar kecil tombol layanan ================= */
-  function mini() {
-    var c = R.getSize(new T.Vector2()), k = new T.PerspectiveCamera(20, 132 / 80, 0.1, 20); k.position.set(1.6, 1.1, 5.0); k.lookAt(-0.08, 0.68, 0);
-    kataInduk.visible = bayang.visible = false; s.environment = envTerang; s.environmentIntensity = 1; R.setPixelRatio(1); R.setSize(132, 80, false);
-    ['ojek', 'barang', 'makan'].forEach(function (n) { M.G.boks.visible = n === 'barang'; M.G.tas.visible = n === 'makan'; M.G.helm.visible = n === 'ojek'; R.clear(); R.render(s, k); $('[data-mini=' + n + ']').getContext('2d').drawImage(R.domElement, 0, 0); });
-    M.G.boks.visible = M.G.tas.visible = false; M.G.helm.visible = kataInduk.visible = bayang.visible = true; R.setPixelRatio(rasio); R.setSize(c.x, c.y, false);
-  }
-
   /* ================= ikon kecil 3D ================= */
   RI = new T.WebGLRenderer({ antialias: true, alpha: true }); RI.setSize(128, 128, false); RI.toneMapping = T.NeutralToneMapping; RI.setClearColor(0, 0);
   var envI = S.cahaya(RI, false), kamI = new T.PerspectiveCamera(24, 1, 0.1, 50), modelIkon = {}; kamI.position.z = 6.3;
@@ -260,7 +252,7 @@
     bayang.material.uniforms.k.value = campur(0.75, 0.95, nyala);
     M.M.lampu.emissiveIntensity = campur(2.2, 1.1, nyala); M.M.merah.emissiveIntensity = campur(1.1, 0.55, nyala);
     var warnaKata = g || nyala < 0.3 ? 0.085 : campur(0.03, 0.045, nyala); kataMat.color.setRGB(warnaKata / 12, warnaKata / 12, warnaKata / 12); if (gelap) kataMat.color.setRGB(0.012, 0.013, 0.014);
-    kataMat.opacity = o.kata; kataInduk.visible = o.kata > 0.01; kata.scale.setScalar(tegak ? 0.46 : 1); kata.position.y = tegak ? 1.5 : 0.68;
+    kataMat.opacity = o.kata; kataInduk.visible = o.kata > 0.01; kata.scale.setScalar(tegak ? 0.28 : 0.46); kata.position.y = tegak ? 1.42 : 1.1;
     M.u.sapu.value = o.sapu; M.u.sapuKuat.value = o.sapu > -3 ? halus(Math.min(kc, 1 - kc) * 14) : 0;
     angin.visible = o.angin > 0.01; if (angin.visible) { angin.material.uniforms.w.value = tenang ? 0 : t; angin.material.uniforms.k.value = halus((o.angin - 0.35) / 0.65) * (gelap ? 0.5 : 0.8); var ca = gelap ? 0.75 : 0.02; angin.material.uniforms.c.value.setRGB(ca, ca, ca); }
     $('#kabut').style.opacity = o.kabut;
@@ -291,6 +283,6 @@
     if (hitungan > 60) { lambat = lambat * 0.95 + dt * 0.05; if (hitungan % 60 === 0 && lambat > 0.03 && rasio > 0.8) { rasio = Math.max(0.8, rasio - 0.3); lambat = 0.016; ukur(); } }
   }
 
-  ukur(); mini(); R.compile(s, kam);
+  ukur(); R.compile(s, kam);
   requestAnimationFrame(function () { $('#muat').classList.add('selesai'); requestAnimationFrame(bingkai); });
 })();

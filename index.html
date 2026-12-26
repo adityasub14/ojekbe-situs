@@ -9,14 +9,14 @@
 <meta property="og:title" content="Ojekbe"><meta property="og:description" content="Ojek online pertama di daerahmu. Pesan ojek dan antar barang lewat satu aplikasi"><meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Saira:wdth,wght@125,200..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/situs.css">
+<link rel="stylesheet" href="assets/situs.css?v=2">
 <script>document.documentElement.classList.add('js','intro');try{if(localStorage.getItem('ojekbe-mode')==='dark')document.documentElement.dataset.mode='dark'}catch(e){}</script>
-<script defer src="assets/three.min.js"></script>
-<script defer src="assets/layar.js"></script>
-<script defer src="assets/model3d.js"></script>
-<script defer src="assets/motor.js"></script>
-<script defer src="assets/studio.js"></script>
-<script defer src="assets/situs.js"></script>
+<script defer src="assets/three.min.js?v=2"></script>
+<script defer src="assets/layar.js?v=2"></script>
+<script defer src="assets/model3d.js?v=2"></script>
+<script defer src="assets/motor.js?v=2"></script>
+<script defer src="assets/studio.js?v=2"></script>
+<script defer src="assets/situs.js?v=2"></script>
 </head>
 <body>
 <a class="lewati" href="#layanan" data-en="Skip to services">Langsung ke layanan</a>
@@ -106,6 +106,6 @@
   </section>
 </main>
 
-<div class="tukar" id="tukar" role="group" aria-label="Pilih layanan"><button type="button" data-layanan="ojek" aria-pressed="true"><canvas width="132" height="80" data-mini="ojek" aria-hidden="true"></canvas><span data-en="Regular Ride">Ojek Reguler</span></button><button type="button" data-layanan="barang" aria-pressed="false"><canvas width="132" height="80" data-mini="barang" aria-hidden="true"></canvas><span data-en="Package Delivery">Antar Barang</span></button><button type="button" data-layanan="makan" aria-pressed="false"><canvas width="132" height="80" data-mini="makan" aria-hidden="true"></canvas><span data-en="Food Order">Beli Makan</span></button></div>
+<div class="tukar" id="tukar" role="group" aria-label="Pilih layanan"><button type="button" data-putar data-layanan="ojek" aria-label="Ojek Reguler" aria-pressed="true"><canvas class="ikon3d" data-ikon="motor" aria-hidden="true"></canvas><span data-en="Regular Ride">Ojek Reguler</span></button><button type="button" data-putar data-layanan="barang" aria-label="Antar Barang" aria-pressed="false"><canvas class="ikon3d" data-ikon="kardus" aria-hidden="true"></canvas><span data-en="Package Delivery">Antar Barang</span></button><button type="button" data-putar data-layanan="makan" aria-label="Beli Makan" aria-pressed="false"><canvas class="ikon3d" data-ikon="makanoranye" aria-hidden="true"></canvas><span data-en="Food Order">Beli Makan</span></button></div>
 </body>
 </html>

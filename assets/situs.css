@@ -98,10 +98,10 @@ h3{font-size:12.5px;font-weight:500;line-height:1.4}
 /* tombol ganti layanan */
 .tukar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;gap:3px;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--dasar) 62%,transparent);border:1px solid var(--kaca-tepi);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 34px -18px rgba(0,0,0,.5)}
 .tukar button{display:flex;align-items:center;gap:10px;padding:3px 15px 3px 3px;border-radius:99px;font-size:11.5px;font-weight:500;color:var(--isi);white-space:nowrap;transition:background .35s,color .35s}.tukar button[aria-pressed=true]{background:var(--pil);color:var(--pil-teks)}
-.tukar canvas{width:48px;height:29px;border-radius:99px;background:#f3f4f4;display:block}
+.tukar .ikon3d{width:34px;height:34px;padding:2px;border-radius:50%;background:#f3f4f4}
 
 /* tanpa 3D */
-.tanpa3d .latar{background:linear-gradient(var(--dasar),var(--dasar))}.tanpa3d .kanvas,.tanpa3d .titik,.tanpa3d .tukar canvas{display:none}.tanpa3d .tukar button{padding:8px 16px}
+.tanpa3d .latar{background:linear-gradient(var(--dasar),var(--dasar))}.tanpa3d .kanvas,.tanpa3d .titik{display:none}
 .tanpa3d .pembuka{background:url(ponsel-2.png) 62% 45%/auto 62% no-repeat}
 
 @media (max-width:1000px){.langkah{grid-template-columns:repeat(2,1fr)}.langkah li{flex-direction:row}}
