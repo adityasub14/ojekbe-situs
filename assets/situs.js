@@ -10,13 +10,12 @@
 
   /* ================= bahasa, mode, tombol ================= */
   function en() { return root.lang === 'en'; }
-  function isiLangkah() { var h = $$('#cara-daftar h3')[langkah]; $('#ke').textContent = langkah + 1; $('#ke-nama').textContent = h.textContent; }
   function setLang(l) {
     $$('[data-en]').forEach(function (el) { if (el.dataset.id === undefined) el.dataset.id = el.textContent; el.textContent = l === 'en' ? el.dataset.en : el.dataset.id; });
     $$('[data-en-html]').forEach(function (el) { if (el.dataset.idHtml === undefined) el.dataset.idHtml = el.innerHTML; el.innerHTML = l === 'en' ? el.dataset.enHtml : el.dataset.idHtml; });
     root.lang = l; $$('#lang [data-l]').forEach(function (x) { x.classList.toggle('off', x.dataset.l !== l); });
     $$('[data-hitung]').forEach(function (e) { e.textContent = angka(e, 1); });
-    store.set('ojekbe-lang', l); isiLangkah();
+    store.set('ojekbe-lang', l);
   }
   function setMode(m) { if (m === 'dark') root.dataset.mode = 'dark'; else delete root.dataset.mode; store.set('ojekbe-mode', m); kotor = 3; }
   function angka(e, k) { var n = Math.round(+e.dataset.hitung.replace('.', '') * k); return n.toLocaleString(en() ? 'en-US' : 'id-ID'); }
@@ -43,9 +42,8 @@
   }
   $$('button[data-layanan]').forEach(function (b) { b.addEventListener('click', function () { pilihLayanan(b.dataset.layanan); }); });
   pilihLayanan('ojek');
-  var warnaDipilih = false;
   function pilihWarna(k) { warna = k; kotor = 3; $$('[data-warna]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.warna === k); }); }
-  $$('[data-warna]').forEach(function (b) { b.addEventListener('click', function () { warnaDipilih = true; pilihWarna(b.dataset.warna); }); });
+  $$('[data-warna]').forEach(function (b) { b.addEventListener('click', function () { pilihWarna(b.dataset.warna); }); });
 
   var amatMuncul = new IntersectionObserver(function (e) {
     e.forEach(function (x) {
@@ -61,8 +59,7 @@
   window.addEventListener('scroll', function () { $('#nav').classList.toggle('turun', window.scrollY > window.innerHeight * 0.6); }, { passive: true });
   function posisiCara() {
     var c = $('#cara'), r = c.getBoundingClientRect(), k = jepit(-r.top / (r.height - window.innerHeight), 0, 1), n = Math.min(2, Math.floor(k * 3));
-    $('#garis').style.left = (k * 100).toFixed(1) + '%';
-    if (n !== langkah) { langkah = n; $$('#cara-daftar li').forEach(function (l, i) { l.classList.toggle('aktif', i === n); }); isiLangkah(); }
+    if (n !== langkah) { langkah = n; $$('#cara-daftar li').forEach(function (l, i) { l.classList.toggle('aktif', i === n); }); }
     return k;
   }
 
@@ -119,7 +116,7 @@
   var angin = (function () {
     var P = [], A = [], idx = [], n = 0, N = 90, acak = function (i) { var v = Math.sin(i * 127.1) * 43758.5453; return v - Math.floor(v); };
     var tb = function (x) { return Math.exp(-Math.pow(Math.abs(x + 0.02) / 1.05, 3.2)); };
-    for (var i = 0; i < 210; i++) {
+    for (var i = 0; i < 84; i++) {
       var y0 = 0.05 + Math.pow(acak(i), 0.8) * 1.75, z0 = (acak(i + 500) - 0.5) * 3.0, a0 = acak(i + 900), pj = 0.25 + acak(i + 77) * 0.5;
       for (var j = 0; j < N; j++) {
         var x = 3.6 - j / (N - 1) * 7.6, b = tb(x), dy = (y0 - 0.55) / 0.62, dz = z0 / 0.30, r = Math.sqrt(dy * dy + dz * dz) || 0.01, r2 = Math.sqrt(r * r + 1.25 * b), g = x < -0.9 ? Math.sin((x + i) * 4) * 0.02 * jepit(-x - 0.9, 0, 1) : 0;
@@ -129,9 +126,9 @@
     }
     var g2 = new T.BufferGeometry(); g2.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g2.setAttribute('a', new T.Float32BufferAttribute(A, 4)); g2.setIndex(idx);
     var m = new T.LineSegments(g2, new T.ShaderMaterial({
-      transparent: true, depthWrite: false, uniforms: { w: { value: 0 }, k: { value: 0 }, c: { value: new T.Color(0, 0, 0) } },
-      vertexShader: 'attribute vec4 a;varying vec4 v;void main(){v=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: 'uniform float w,k;uniform vec3 c;varying vec4 v;void main(){float f=fract(v.x*1.15-w*(.16+v.z*.12)+v.y);float d=smoothstep(0.,v.z,f)*smoothstep(v.z+.06,v.z,f);float e=smoothstep(0.,.12,v.x)*smoothstep(1.,.8,v.x);gl_FragColor=vec4(c,(d*.62+.05)*e*k);}'
+      transparent: true, depthWrite: false, uniforms: { w: { value: 0 }, k: { value: 0 }, hp: { value: 0 }, c: { value: new T.Color(0, 0, 0) } },
+      vertexShader: 'attribute vec4 a;varying vec4 v;varying vec2 l;void main(){v=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);l=gl_Position.xy/gl_Position.w;}',
+      fragmentShader: 'uniform float w,k,hp;uniform vec3 c;varying vec4 v;varying vec2 l;void main(){float bersih=mix(smoothstep(-.42,.05,l.x)*smoothstep(.9,.6,l.y),smoothstep(.62,.3,l.y)*smoothstep(-.5,-.2,l.y),hp);float f=fract(v.x*1.15-w*(.16+v.z*.12)+v.y);float d=smoothstep(0.,v.z,f)*smoothstep(v.z+.06,v.z,f);float e=smoothstep(0.,.12,v.x)*smoothstep(1.,.8,v.x);gl_FragColor=vec4(c,(d*.5+.04)*e*k*bersih);}'
     })); m.frustumCulled = false; m.visible = false; s.add(m); return m;
   })();
 
@@ -147,20 +144,20 @@
   var K = [
     ['#atas', 0, { az: 36, el: 7, d: 4.9, y: 0.56, gx: 0.005, gy: -0.065, kata: 1, hp: { d: 6.6, gx: 0, gy: -0.10 } }],
     ['#ide', 0, { az: 14, el: 6, d: 4.2, y: 0.6, gx: 0.15, gy: -0.03, hp: { gy: -0.15, gx: 0, d: 6.6 } }],
-    ['#angka', 0, { az: 60, el: 7, d: 5.3, y: 0.6, gx: 0.08, gy: -0.14, hp: { gy: -0.17, d: 6.3, gx: 0 } }],
-    ['#cara', 0, { az: 52, el: 26, d: 4.1, y: 0.55, gx: 0.15, gy: 0, angin: 1, sapu: 1.15, hp: { gy: -0.05, gx: 0, d: 6.2 } }],
-    ['#cara', 1, { az: -34, el: 22, d: 4.1, y: 0.55, gx: 0.15, gy: 0, angin: 1, sapu: -1.25, hp: { gy: -0.05, gx: 0, d: 6.2 } }],
-    ['#detail-ponsel', 0, { az: -112, el: 34, d: 1.12, x: 0.29, y: 1.1, z: 0, gx: 0.14, gy: -0.03, hp: { gy: -0.14, gx: 0, d: 1.35 } }],
+    ['#angka', 0, { az: 60, el: 7, d: 6.0, y: 0.6, gx: 0.08, gy: -0.17, hp: { gy: -0.17, d: 6.3, gx: 0 } }],
+    ['#cara', 0, { az: 52, el: 24, d: 4.6, y: 0.55, gx: 0.19, gy: 0, angin: 1, sapu: 1.15, hp: { gy: -0.05, gx: 0, d: 6.2 } }],
+    ['#cara', 1, { az: -34, el: 20, d: 4.6, y: 0.55, gx: 0.2, gy: 0, angin: 1, sapu: -1.25, hp: { gy: -0.05, gx: 0, d: 6.2 } }],
+    ['#detail-ponsel', 0, { az: -112, el: 34, d: 1.5, x: 0.29, y: 1.1, z: 0, gx: 0.2, gy: 0, hp: { gy: -0.14, gx: 0, d: 1.35 } }],
     ['#detail-helm', 0, { az: 42, el: 9, d: 1.75, x: -0.52, y: 0.94, z: 0, gx: 0.13, gy: -0.04, hp: { gy: -0.18, gx: 0, d: 2.4 } }],
     ['#detail-boks', 0, { az: -44, el: 14, d: 2.5, x: -0.62, y: 0.98, z: 0, gx: 0.15, gy: -0.02, muatan: 'boks', hp: { gy: -0.18, gx: 0, d: 3.2 } }],
-    ['#fitur', 0, { az: -18, el: 8, d: 4.4, y: 0.6, gx: 0, gy: 0, kabut: 0.25, hp: { d: 6.4 } }],
+    ['#fitur', 0, { az: -18, el: 8, d: 4.4, y: 0.6, gx: 0, gy: 0, kabut: 0.72, hp: { d: 6.4 } }],
     ['#warna', 0, { az: 34, el: 8, d: 4.4, y: 0.58, gx: 0.15, gy: 0, hp: { gy: -0.13, gx: 0, d: 6.6 } }],
     ['#warna', 1, { az: 394, el: 10, d: 4.4, y: 0.58, gx: 0.15, gy: 0, hp: { gy: -0.13, gx: 0, d: 6.6 } }],
-    ['#layanan', 0, { az: 372, el: 6, d: 4.9, y: 0.6, gx: 0, gy: 0.13, kabut: 0.3, hp: { d: 6.6, gy: 0.05 } }],
+    ['#layanan', 0, { az: 372, el: 6, d: 4.9, y: 0.6, gx: 0, gy: 0.13, kabut: 0.72, hp: { d: 6.6, gy: 0.05 } }],
     ['#mitra', 0, { az: 312, el: 8, d: 4.2, y: 0.6, gx: 0.19, gy: 0, hp: { gy: -0.15, gx: 0, d: 6.0 } }],
-    ['#mitra-langkah', 0.5, { az: 300, el: 8, d: 4.0, y: 0.6, gx: 0.1, gy: 0, kabut: 0.45 }],
+    ['#mitra-langkah', 0.5, { az: 300, el: 8, d: 4.0, y: 0.6, gx: 0.1, gy: 0, kabut: 0.72 }],
     ['#warung', 0, { az: 396, el: 9, d: 4.9, y: 0.74, gx: 0.2, gy: 0, muatan: 'tas', hp: { gy: -0.13, gx: 0, d: 6.8 } }],
-    ['#warung-langkah', 0.5, { az: 410, el: 8, d: 4.4, y: 0.74, gx: 0.1, gy: 0, muatan: 'tas', kabut: 0.45 }],
+    ['#warung-langkah', 0.5, { az: 410, el: 8, d: 4.4, y: 0.74, gx: 0.1, gy: 0, muatan: 'tas', kabut: 0.72 }],
     ['#kontak', 0, { az: 424, el: 6, d: 4.9, y: 0.62, gx: 0.17, gy: -0.09, hp: { gy: -0.21, gx: 0, d: 6.6 } }]
   ];
   var KUNCI = ['az', 'el', 'd', 'x', 'y', 'z', 'gx', 'gy', 'kata', 'angin', 'sapu', 'kabut'], DASAR = { x: 0, z: 0, kata: 0, angin: 0, sapu: -3, kabut: 0 };
@@ -214,10 +211,9 @@
   }
 
   /* ================= putaran gambar ================= */
-  var tetikus = { x: 0, y: 0, hx: 0, hy: 0 }, nyala = 0, mulai = 0, lalu = 0, lambat = 0.016, hitungan = 0, gerakBoks = 0, gerakTas = 0, gerakHelm = 1, cat = new T.Color(), v3 = new T.Vector3(), yTampil = null, sebelum = '';
+  var tetikus = { x: 0, y: 0, hx: 0, hy: 0 }, nyala = 0, mulai = 0, lalu = 0, lambat = 0.016, hitungan = 0, gerakBoks = 0, gerakTas = 0, gerakHelm = 1, cat = new T.Color(), yTampil = null, sebelum = '';
   window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { tetikus.x = e.clientX / W * 2 - 1; tetikus.y = e.clientY / H * 2 - 1; } }, { passive: true });
   window.addEventListener('resize', ukur); window.addEventListener('load', ukur); if (window.ResizeObserver) new ResizeObserver(ukur).observe($('main'));
-  var TITIK = { ponsel: [0.35, 1.20, 0.036], helm: [-0.5, 1.03, 0.13], boks: [-0.80, 1.2, 0.216] }, SISI = { boks: 1 };
   if (tenang) nyala = 1;
 
   function bingkai(ms) {
@@ -232,9 +228,6 @@
     if (Math.abs(y - yTampil) < 0.2) yTampil = y;
     var kc = posisiCara(), o = tuju(yTampil); kini = o;
 
-    // warna berganti sendiri saat bagian warna digulir, sampai pengunjung memilih
-    var w = $('#warna').getBoundingClientRect(), kw = -w.top / (w.height - window.innerHeight);
-    if (!warnaDipilih) { var DW = ['perak', 'toska', 'hitam', 'putih', 'biru', 'jingga'], baru = kw > 0 && kw < 1 ? DW[Math.min(5, Math.floor(kw * 6))] : 'perak'; if (baru !== warna) pilihWarna(baru); }
     var c = S.WARNA[warna], hc = tenang ? 1 : 1 - Math.exp(-dt * 6); cat.set(c[0]); M.M.cat.color.lerp(cat, hc); M.M.cat.metalness += (c[1] - M.M.cat.metalness) * hc; M.M.cat.roughness += (c[2] - M.M.cat.roughness) * hc;
     var terangCat = cat.r + cat.g + cat.b; M.M.logo.color.set(terangCat > 0.55 ? '#0c1413' : '#e6eaea');
 
@@ -251,10 +244,10 @@
     var g = gelap && nyala < 0.02; s.environment = nyala < 0.3 ? envGelap : envTerang; s.environmentIntensity = nyala < 0.3 ? 1.15 - nyala * 1.5 : campur(0.12, 1, halus((nyala - 0.3) / 0.7));
     bayang.material.uniforms.k.value = campur(0.75, 0.95, nyala);
     M.M.lampu.emissiveIntensity = campur(2.2, 1.1, nyala); M.M.merah.emissiveIntensity = campur(1.1, 0.55, nyala);
-    var warnaKata = g || nyala < 0.3 ? 0.085 : campur(0.03, 0.045, nyala); kataMat.color.setRGB(warnaKata / 12, warnaKata / 12, warnaKata / 12); if (gelap) kataMat.color.setRGB(0.012, 0.013, 0.014);
+    kataMat.color.setRGB(campur(0.01, 0.50, nyala), campur(0.01, 0.52, nyala), campur(0.01, 0.53, nyala)); if (gelap) kataMat.color.setRGB(0.012, 0.013, 0.014);
     kataMat.opacity = o.kata; kataInduk.visible = o.kata > 0.01; kata.scale.setScalar(tegak ? 0.28 : 0.46); kata.position.y = tegak ? 1.42 : 1.1;
     M.u.sapu.value = o.sapu; M.u.sapuKuat.value = o.sapu > -3 ? halus(Math.min(kc, 1 - kc) * 14) : 0;
-    angin.visible = o.angin > 0.01; if (angin.visible) { angin.material.uniforms.w.value = tenang ? 0 : t; angin.material.uniforms.k.value = halus((o.angin - 0.35) / 0.65) * (gelap ? 0.5 : 0.8); var ca = gelap ? 0.75 : 0.02; angin.material.uniforms.c.value.setRGB(ca, ca, ca); }
+    angin.visible = o.angin > 0.01; if (angin.visible) { angin.material.uniforms.w.value = tenang ? 0 : t; angin.material.uniforms.hp.value = tegak ? 1 : 0; angin.material.uniforms.k.value = halus((o.angin - 0.35) / 0.65) * (gelap ? 0.5 : 0.8); var ca = gelap ? 0.75 : 0.02; angin.material.uniforms.c.value.setRGB(ca, ca, ca); }
     $('#kabut').style.opacity = o.kabut;
 
     // kamera
@@ -265,19 +258,13 @@
 
     // pantulan hanya saat lantai terlihat
     R.setRenderTarget(null); R.clear();
-    if (o.d > 3 && o.kabut < 0.3) {
+    if (o.d > 3 && o.kabut < 0.4) {
       M.akar.scale.y = -1; kataInduk.visible = bayang.visible = false; var an = angin.visible; angin.visible = false;
       R.setRenderTarget(RT); R.clear(); R.render(s, kam); R.setRenderTarget(null);
       M.akar.scale.y = 1; bayang.visible = true; kataInduk.visible = o.kata > 0.01; angin.visible = an;
-      layarP.material.uniforms.k.value = campur(0.30, 0.16, nyala); R.render(sP, kP);
+      layarP.material.uniforms.k.value = campur(0.26, 0.10, nyala); R.render(sP, kP);
     }
     R.render(s, kam);
-
-    // tanda titik pada bagian dekat
-    $$('.titik').forEach(function (e) {
-      var k = e.dataset.titik, r = e.parentNode.getBoundingClientRect(), a = 1 - Math.abs(r.top) / (window.innerHeight * 0.55), p = TITIK[k]; e.style.opacity = halus(a * 1.6);
-      if (a > 0) { v3.set(p[0], p[1], p[2]).project(kam); e.style.transform = 'translate(' + ((v3.x + 1) / 2 * W).toFixed(1) + 'px,' + ((1 - v3.y) / 2 * H).toFixed(1) + 'px)'; }
-    });
 
     /* perangkat lambat memakai ketajaman lebih rendah */
     if (hitungan > 60) { lambat = lambat * 0.95 + dt * 0.05; if (hitungan % 60 === 0 && lambat > 0.03 && rasio > 0.8) { rasio = Math.max(0.8, rasio - 0.3); lambat = 0.016; ukur(); } }

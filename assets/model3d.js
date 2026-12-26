@@ -7,7 +7,7 @@
   if (!T) return;
 
   var WARNA = {
-    teal: 0x12a3bf, tealTua: 0x0a5670, tealGelap: 0x06384a, kuning: 0xfacc15, oranye: 0xf59e0b,
+    teal: 0x12a3bf, tealTua: 0x0a5670, tealGelap: 0x06384a, kuning: 0xe3b64a, oranye: 0xd98a35,
     putih: 0xffffff, navy: 0x1c3550, hitam: 0x20272c, abu: 0xaab7bd, kulit: 0xe9ad80,
     daun: 0x35a35f, daunMuda: 0x7cc46a, tanah: 0xc58b4e, genteng: 0xd9693f, kardus: 0xd59a55, merah: 0xe0412f
   };
@@ -500,7 +500,7 @@
     motor: function () { var m = motor(); m.position.set(0, -1.02, 0); return [grup(m), 0.9, -0.62, 0.14]; },
     kurir: function () { var m = motor({ boks: true }); m.position.set(0.05, -1.02, 0); return [grup(m), 0.88, -0.62, 0.14]; },
     helm: function () { var h = helm(WARNA.kuning, WARNA.tealTua, true); h.position.y = -0.1; return [grup(h), 0.95, -0.75, 0.12]; },
-    makanoranye: function () { var o = tudung(), t = new T.Color(WARNA.teal).getHex(); o.traverse(function (x) { if (x.isMesh && x.material.color.getHex() === t) { x.material = x.material.clone(); x.material.color.set(0xf0762b); } }); return [grup(o), 1.02, 0.2, 0.26]; },
+    makanoranye: function () { var o = tudung(), t = new T.Color(WARNA.teal).getHex(); o.traverse(function (x) { if (x.isMesh && x.material.color.getHex() === t) { x.material = x.material.clone(); x.material.color.set(0xd67443); } }); return [grup(o), 1.02, 0.2, 0.26]; },
     kardus: function () { return [kardus(1.5, 1.2, 1.3), 0.82, -0.6, 0.42]; },
     tudung: function () { return [tudung(), 0.88, 0.2, 0.26]; },
     pin: function () { return [pin(WARNA.teal), 0.95, -0.16, 0.02]; },

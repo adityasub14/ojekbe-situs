@@ -9,14 +9,14 @@
 <meta property="og:title" content="Ojekbe"><meta property="og:description" content="Ojek online pertama di daerahmu. Pesan ojek dan antar barang lewat satu aplikasi"><meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Saira:wdth,wght@125,200..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/situs.css?v=2">
+<link rel="stylesheet" href="assets/situs.css?v=3">
 <script>document.documentElement.classList.add('js','intro');try{if(localStorage.getItem('ojekbe-mode')==='dark')document.documentElement.dataset.mode='dark'}catch(e){}</script>
-<script defer src="assets/three.min.js?v=2"></script>
-<script defer src="assets/layar.js?v=2"></script>
-<script defer src="assets/model3d.js?v=2"></script>
-<script defer src="assets/motor.js?v=2"></script>
-<script defer src="assets/studio.js?v=2"></script>
-<script defer src="assets/situs.js?v=2"></script>
+<script defer src="assets/three.min.js?v=3"></script>
+<script defer src="assets/layar.js?v=3"></script>
+<script defer src="assets/model3d.js?v=3"></script>
+<script defer src="assets/motor.js?v=3"></script>
+<script defer src="assets/studio.js?v=3"></script>
+<script defer src="assets/situs.js?v=3"></script>
 </head>
 <body>
 <a class="lewati" href="#layanan" data-en="Skip to services">Langsung ke layanan</a>
@@ -57,20 +57,16 @@
   <section class="cara" id="cara"><div class="lengket">
     <div class="cara-kiri"><p class="label" data-en="How it works">Cara pakai</p><h2 data-en-html="PICK A PLACE<br><span class=&quot;redup&quot;>THEN GO</span>">PILIH TUJUAN<br><span class="redup">LALU BERANGKAT</span></h2>
       <ol class="kaca cara-daftar" id="cara-daftar"><li class="aktif"><h3 data-en="Choose a destination">Pilih tujuan</h3><p data-en="Type a place name or pick it on the map, your pickup point is filled from your location">Ketik nama tempat atau pilih langsung di peta, titik jemput terisi dari lokasimu</p></li><li class=""><h3 data-en="The nearest driver accepts">Driver terdekat menerima</h3><p data-en="Your order goes to the nearest driver, with the fare shown before you book">Pesananmu dikirim ke driver terdekat, lengkap dengan tarif sebelum kamu memesan</p></li><li class=""><h3 data-en="Track and pay">Lacak dan bayar</h3><p data-en="Follow the trip on the map, then pay with cash or QRIS when you arrive">Pantau perjalanan di peta, lalu bayar tunai atau lewat QRIS saat tiba</p></li></ol></div>
-    <div class="kaca perjalanan" aria-hidden="true"><p class="label" data-en="Trip">Perjalanan</p><div class="garis"><i id="garis"></i></div><div class="ujung"><span data-en="Pickup">Jemput</span><span data-en="Destination">Tujuan</span></div><div class="nomor"><b><span id="ke">1</span><sup>/ 3</sup></b><span id="ke-nama"></span></div></div>
   </div></section>
 
   <section class="layar bawah detail" id="detail-ponsel">
     <div data-muncul><p class="label">01 / 03</p><h2 class="sedang" data-en-html="TRACK<br><span class=&quot;redup&quot;>YOUR TRIP</span>">LACAK<br><span class="redup">PERJALANAN</span></h2><p class="isi" data-en="Follow your driver on the map until you arrive">Pantau posisi driver di peta sampai kamu tiba di tujuan</p></div>
-    <div class="titik" data-titik="ponsel" aria-hidden="true"><i></i><span data-en="Map">Peta</span></div>
   </section>
   <section class="layar bawah detail" id="detail-helm">
     <div data-muncul><p class="label">02 / 03</p><h2 class="sedang" data-en-html="CHAT WITH<br><span class=&quot;redup&quot;>YOUR DRIVER</span>">CHAT DENGAN<br><span class="redup">DRIVER</span></h2><p class="isi" data-en="Contact your driver directly through in-app chat">Hubungi driver langsung dari aplikasi lewat chat</p></div>
-    <div class="titik" data-titik="helm" aria-hidden="true"><i></i><span data-en="Driver">Driver</span></div>
   </section>
   <section class="layar bawah detail" id="detail-boks">
     <div data-muncul><p class="label">03 / 03</p><h2 class="sedang" data-en-html="SEND YOUR<br><span class=&quot;redup&quot;>PACKAGE</span>">BARANG IKUT<br><span class="redup">DIANTAR</span></h2><p class="isi" data-en="Send items from one point to another by ojek, max weight 2 kg and item value under Rp1,000,000">Kirim barang dari satu titik ke titik lain dengan ojek. Berat maksimal 2 kg dan nilai barang di bawah Rp1.000.000</p></div>
-    <div class="titik" data-titik="boks" aria-hidden="true"><i></i><span data-en="Package">Antar Barang</span></div>
   </section>
 
   <section class="layar fitur" id="fitur"><div class="kaca fitur-kotak" data-muncul>
@@ -79,12 +75,12 @@
   </div></section>
 
   <section class="warna" id="warna"><div class="lengket"><div data-muncul><p class="label" data-en="Colour">Warna</p><h2 data-en-html="PICK ITS<br><span class=&quot;redup&quot;>COLOUR</span>">PILIH<br><span class="redup">WARNANYA</span></h2>
-    <div class="bola" role="group" aria-label="Warna motor"><button type="button" data-warna="perak" aria-pressed="true"><i class="b-perak"></i><span data-en="Silver">Perak</span></button><button type="button" data-warna="toska" aria-pressed="false"><i class="b-toska"></i><span data-en="Teal">Toska</span></button><button type="button" data-warna="hitam" aria-pressed="false"><i class="b-hitam"></i><span data-en="Black">Hitam</span></button><button type="button" data-warna="putih" aria-pressed="false"><i class="b-putih"></i><span data-en="White">Putih</span></button><button type="button" data-warna="biru" aria-pressed="false"><i class="b-biru"></i><span data-en="Blue">Biru</span></button><button type="button" data-warna="jingga" aria-pressed="false"><i class="b-jingga"></i><span data-en="Orange">Jingga</span></button></div></div></div></section>
+    <div class="bola" role="group" aria-label="Warna motor"><button type="button" data-warna="perak" aria-pressed="true"><i class="b-perak"></i><span data-en="Silver">Perak</span></button><button type="button" data-warna="toska" aria-pressed="false"><i class="b-toska"></i><span data-en="Teal">Toska</span></button><button type="button" data-warna="hitam" aria-pressed="false"><i class="b-hitam"></i><span data-en="Black">Hitam</span></button><button type="button" data-warna="putih" aria-pressed="false"><i class="b-putih"></i><span data-en="White">Putih</span></button><button type="button" data-warna="biru" aria-pressed="false"><i class="b-biru"></i><span data-en="Blue">Biru</span></button></div></div></div></section>
 
   <section class="layar layanan" id="layanan">
     <div class="tengah" data-muncul><p class="label" data-en="Services">Layanan</p><h2 data-en-html="ONE APP<br><span class=&quot;redup&quot;>THREE SERVICES</span>">SATU APLIKASI<br><span class="redup">TIGA LAYANAN</span></h2></div>
     <div class="kaca tabel" data-muncul><table><thead><tr><td></td><th scope="col" data-kolom="ojek"><button type="button" data-layanan="ojek"><span data-en="Regular Ride">Ojek Reguler</span></button></th><th scope="col" data-kolom="barang"><button type="button" data-layanan="barang"><span data-en="Package Delivery">Antar Barang</span></button></th><th scope="col" data-kolom="makan"><button type="button" data-layanan="makan"><span data-en="Food Order">Beli Makan</span></button></th></tr></thead>
-    <tbody><tr><th scope=row data-en="For">Untuk</th><td data-kolom="ojek" data-en="Rides">Antar jemput orang</td><td data-kolom="barang" data-en="Packages">Kirim barang</td><td data-kolom="makan" data-en="Food orders">Pesan makanan</td></tr><tr><th scope=row data-en="Route">Jalannya</th><td data-kolom="ojek" data-en="From pickup to destination">Dari titik jemput ke tujuan</td><td data-kolom="barang" data-en="From one point to another">Dari satu titik ke titik lain</td><td data-kolom="makan" data-en="From nearby stalls and small businesses">Dari warung dan UMKM sekitar</td></tr><tr><th scope=row data-en="Maximum weight">Berat maksimal</th><td data-kolom="ojek" data-en="–">–</td><td data-kolom="barang" data-en="2 kg">2 kg</td><td data-kolom="makan" data-en="–">–</td></tr><tr><th scope=row data-en="Item value">Nilai barang</th><td data-kolom="ojek" data-en="–">–</td><td data-kolom="barang" data-en="Under Rp1,000,000">Di bawah Rp1.000.000</td><td data-kolom="makan" data-en="–">–</td></tr><tr><th scope=row data-en="Status">Status</th><td data-kolom="ojek" data-en="Available">Available</td><td data-kolom="barang" data-en="Available">Available</td><td data-kolom="makan" data-en="Soon">Segera</td></tr></tbody></table></div>
+    <tbody><tr><th scope=row data-en="For">Untuk</th><td data-kolom="ojek" data-en="Rides">Antar jemput orang</td><td data-kolom="barang" data-en="Packages">Kirim barang</td><td data-kolom="makan" data-en="Food orders">Pesan makanan</td></tr><tr><th scope=row data-en="Route">Jalannya</th><td data-kolom="ojek" data-en="From pickup to destination">Dari titik jemput ke tujuan</td><td data-kolom="barang" data-en="From one point to another">Dari satu titik ke titik lain</td><td data-kolom="makan" data-en="From nearby stalls and small businesses">Dari warung dan UMKM sekitar</td></tr><tr><th scope=row data-en="Package limit">Batas kiriman</th><td data-kolom="ojek" data-en="–">–</td><td data-kolom="barang" data-en="2 kg, value under Rp1,000,000">2 kg, nilai di bawah Rp1.000.000</td><td data-kolom="makan" data-en="–">–</td></tr><tr><th scope=row data-en="Status">Status</th><td data-kolom="ojek" data-en="Available">Tersedia</td><td data-kolom="barang" data-en="Available">Tersedia</td><td data-kolom="makan" data-en="Soon">Segera</td></tr></tbody></table></div>
     <div class="tengah"><a class="pil" href="https://wa.me/6282125017327?text=Halo%20Admin%20Ojekbe%2C%20saya%20ingin%20bertanya%20tentang%20Ojekbe" target="_blank" rel="noopener"><span data-en="Contact Us">Hubungi Kami</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></i></a></div>
   </section>
 

@@ -41,7 +41,7 @@
       case 'ponsel': return new T.MeshBasicMaterial({ color: '#ffffff', toneMapped: false });
       case 'logo': return S({ color: '#0c1413', metalness: .2, roughness: .3, map: tulisan(), transparent: true, polygonOffset: true, polygonOffsetFactor: -1 });
       case 'merek': return S({ color: '#ffffff', metalness: 0, roughness: .4, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1 });
-      case 'plat': return S({ color: '#f3f4f4', metalness: 0, roughness: .5 });
+      case 'plat': return S({ color: '#24282a', metalness: 0, roughness: .5 });
       case 'boks': return P({ color: '#0b7b94', metalness: .05, roughness: .42, clearcoat: .5, clearcoatRoughness: .3 });
       case 'tas': return S({ color: '#0b7b94', metalness: 0, roughness: .82 });
       case 'reflektor': return S({ color: '#dfe5e6', metalness: .3, roughness: .35 });
@@ -66,8 +66,8 @@
           'clearcoatSpecularIndirect*=aoS;clearcoatSpecularDirect*=aoS;',
           '#endif'].join('\n'))
         .replace('#include <opaque_fragment>', [
-          'float pita=exp(-pow((vDunia.x-uSapu)/.13,2.))*uSapuKuat;',
-          'outgoingLight=mix(outgoingLight,vec3(.02,.52,.70)*(.55+.6*pow(1.-abs(dot(normal,normalize(vViewPosition))),1.5)),pita*.8);',
+          'float pita=exp(-pow((vDunia.x-uSapu)/.09,2.))*uSapuKuat;',
+          'outgoingLight=mix(outgoingLight,vec3(.02,.52,.70)*(.55+.6*pow(1.-abs(dot(normal,normalize(vViewPosition))),1.5)),pita*.38);',
           '#include <opaque_fragment>'].join('\n'));
     };
     return m;
