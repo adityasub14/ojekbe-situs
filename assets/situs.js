@@ -45,6 +45,19 @@
   function pilihWarna(k) { warna = k; kotor = 3; $$('[data-warna]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.warna === k); }); }
   $$('[data-warna]').forEach(function (b) { b.addEventListener('click', function () { pilihWarna(b.dataset.warna); }); });
 
+  // tanya jawab: satu jawaban terbuka, panah atas dan bawah berpindah pertanyaan
+  var tanya = $$('#faq-daftar button');
+  tanya.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      var mau = b.getAttribute('aria-expanded') !== 'true';
+      tanya.forEach(function (x) { var ya = mau && x === b; x.setAttribute('aria-expanded', ya); x.closest('li').classList.toggle('buka', ya); });
+    });
+    b.addEventListener('keydown', function (e) {
+      var n = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: tanya.length - 1 }[e.key];
+      if (n === undefined) return; e.preventDefault(); tanya[(n + tanya.length) % tanya.length].focus();
+    });
+  });
+
   var amatMuncul = new IntersectionObserver(function (e) {
     e.forEach(function (x) {
       if (!x.isIntersecting) return;
@@ -158,13 +171,16 @@
     ['#mitra-langkah', 0.5, { az: 300, el: 8, d: 4.0, y: 0.6, gx: 0.1, gy: 0, kabut: 0.72 }],
     ['#warung', 0, { az: 396, el: 9, d: 4.9, y: 0.74, gx: 0.2, gy: 0, muatan: 'tas', hp: { gy: -0.13, gx: 0, d: 6.8 } }],
     ['#warung-langkah', 0.5, { az: 410, el: 8, d: 4.4, y: 0.74, gx: 0.1, gy: 0, muatan: 'tas', kabut: 0.72 }],
+    ['#faq', 1, { az: 416, el: 7, d: 4.8, y: 0.66, gx: 0, gy: 0, kabut: 0.72, hp: { d: 6.6 } }],
     ['#kontak', 0, { az: 424, el: 6, d: 4.9, y: 0.62, gx: 0.17, gy: -0.09, hp: { gy: -0.21, gx: 0, d: 6.6 } }]
   ];
   var KUNCI = ['az', 'el', 'd', 'x', 'y', 'z', 'gx', 'gy', 'kata', 'angin', 'sapu', 'kabut'], DASAR = { x: 0, z: 0, kata: 0, angin: 0, sapu: -3, kabut: 0 };
-  var W = 0, H = 0, tegak = false, urutan = [], rasio = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, tegak = false, urutan = [], ukuran = '', rasio = Math.min(window.devicePixelRatio || 1, 2);
   function ukur() {
     W = root.clientWidth; H = $('.latar').clientHeight; tegak = W / H < 0.9;
-    R.setPixelRatio(rasio); R.setSize(W, H, false); RT.setSize(Math.round(W * 0.6), Math.round(H * 0.6)); layarP.material.uniforms.p.value.set(1 / (W * 0.6), 1 / (H * 0.6));
+    // kanvas hanya disetel ulang saat ukurannya berubah, supaya tidak berkedip ketika tinggi halaman berubah
+    if (ukuran !== (ukuran = [W, H, rasio].join())) { R.setPixelRatio(rasio); R.setSize(W, H, false); RT.setSize(Math.round(W * 0.6), Math.round(H * 0.6)); }
+    layarP.material.uniforms.p.value.set(1 / (W * 0.6), 1 / (H * 0.6));
     kam.aspect = W / H; var vh = window.innerHeight, maks = root.scrollHeight - vh;
     urutan = K.map(function (k) {
       var e = $(k[0]), t = e.getBoundingClientRect().top + window.scrollY, o = {}, a = k[2];

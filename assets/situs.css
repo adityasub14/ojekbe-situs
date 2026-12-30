@@ -88,6 +88,19 @@ h3{font-size:12.5px;font-weight:500;line-height:1.4}
 .kaki{position:absolute;left:var(--tepi);right:var(--tepi);bottom:88px;display:flex;flex-wrap:wrap;gap:8px 24px;border-top:1px solid var(--garis);padding-top:14px;font-size:11.5px;color:var(--isi)}.kaki span:first-child{margin-right:auto}.kaki a:hover{color:var(--tinta)}
 .toko{display:inline-flex;align-items:center;gap:6px}.toko svg{width:13px;height:13px}.toko em{font-style:normal;color:var(--redup)}
 
+/* tanya jawab */
+.faq{justify-content:center;padding-bottom:120px}.faq-kotak{width:min(860px,100%);margin:0 auto;padding:clamp(28px,3.6vw,46px) clamp(16px,2.8vw,36px) clamp(18px,2.8vw,36px);background:color-mix(in srgb,var(--dasar) 84%,transparent)}
+.faq h2{font-size:clamp(23px,2.3vw,32px);font-weight:300;text-transform:none;line-height:1.2}.faq .tengah p{margin-top:8px}
+.faq-daftar{margin-top:clamp(20px,2.6vw,32px);border-top:1px solid var(--garis)}.faq-daftar li{border-bottom:1px solid var(--garis)}
+.faq-daftar button{display:flex;align-items:center;gap:15px;width:100%;min-height:54px;padding:12px 6px;text-align:left;font-size:13.5px;font-weight:500;line-height:1.45}.faq-daftar button span{flex:1}
+.faq-daftar svg{display:block;width:17px;height:17px;flex:none;color:var(--isi);transition:color .25s}.faq-daftar i svg{width:19px;height:19px;stroke-width:1.4;transition:transform .35s cubic-bezier(.2,.7,.2,1),color .25s}
+.faq-daftar button:hover svg,.faq-daftar .buka svg{color:var(--aksen)}.faq-daftar .buka i svg{transform:rotate(45deg)}
+.jawab{display:grid;grid-template-rows:1fr}.jawab>div{overflow:hidden;min-height:0}.jawab p{padding:0 44px 20px 38px;max-width:68ch;font-size:13px}
+.js .jawab{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s}.js .jawab p{opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .38s cubic-bezier(.2,.7,.2,1)}
+.js .buka .jawab{grid-template-rows:1fr;visibility:visible;transition-delay:0s}.js .buka .jawab p{opacity:1;transform:none}
+.faq-tanya{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding:16px 16px 16px 20px;border:1px solid var(--garis);border-radius:20px;background:color-mix(in srgb,var(--tinta) 3%,transparent)}.faq-tanya h3{font-size:13.5px}.faq-tanya p{font-size:12.5px;margin-top:1px}
+.faq-tanya a{flex:none;padding:8px 15px;border:1px solid var(--garis);border-radius:13px;font-size:12.5px;font-weight:500;transition:background .2s}.faq-tanya a:hover{background:color-mix(in srgb,var(--tinta) 7%,transparent)}
+
 /* tombol ganti layanan */
 .tukar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:flex;gap:3px;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--dasar) 62%,transparent);border:1px solid var(--kaca-tepi);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 34px -18px rgba(0,0,0,.5)}
 .tukar button{display:flex;align-items:center;gap:10px;padding:3px 15px 3px 3px;border-radius:99px;font-size:11.5px;font-weight:500;color:var(--isi);white-space:nowrap;transition:background .35s,color .35s}.tukar button[aria-pressed=true]{background:var(--pil);color:var(--pil-teks)}
@@ -111,6 +124,7 @@ h3{font-size:12.5px;font-weight:500;line-height:1.4}
   .warna .lengket{justify-content:flex-end}.bola{grid-template-columns:repeat(3,auto);margin-top:16px;gap:2px 0;margin-left:-8px}.bola button{gap:8px;padding-right:12px}
   .tabel{padding:6px 12px 8px}table{font-size:10.5px;line-height:1.45}.tabel thead button{font-size:11px;font-stretch:100%;gap:5px;text-transform:none;font-family:inherit;font-weight:500}.tabel th,.tabel td{padding:9px 7px 9px 0}
   .mitra{justify-content:flex-end}.langkah{grid-template-columns:1fr;gap:14px}.syarat{grid-template-columns:1fr;gap:8px}.syarat ul{grid-template-columns:1fr}.rinci{padding:0 18px 100px}
+  .faq{padding-bottom:104px}.faq-daftar button{gap:12px;padding:12px 2px}.jawab p{padding:0 30px 18px 31px}.faq-tanya{padding:14px 14px 14px 16px;border-radius:17px}
   .kontak{justify-content:flex-end;padding-bottom:166px}.detail::before{content:"";position:absolute;inset:auto 0 -12vh;height:58vh;background:linear-gradient(transparent,color-mix(in srgb,var(--dasar) 90%,transparent) 42%,color-mix(in srgb,var(--dasar) 90%,transparent) 80%,transparent);pointer-events:none}.detail>div:first-child{position:relative}.kaki{left:18px;right:18px;bottom:74px;gap:5px 16px;font-size:11px}.kaki span:first-child{width:100%}
   .tukar{bottom:max(12px,env(safe-area-inset-bottom))}.tukar button span{display:none}.tukar button{padding:3px}.tukar button[aria-pressed=true]{padding-right:14px}.tukar button[aria-pressed=true] span{display:block}
 }
